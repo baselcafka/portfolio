@@ -717,6 +717,70 @@ body.is-awake .monitor__frame{box-shadow:inset 0 1px 0 rgba(255,255,255,.15),ins
   .rig{margin-top:clamp(4px,1.4vh,18px);}
 }
 
+/* =============================================================================
+   third pass - he asked for a bigger bulb with a bigger light, and for the lit
+   room to read as daylight with vivid colour, not a warm beige wash. The room
+   goes cool and bright; the warmth stays inside the bulb's own glow.
+   ========================================================================== */
+.bulb__cord{width:4px;}
+.bulb__cap{width:30px;height:24px;}
+.bulb__glass{width:64px;height:80px;}
+body.is-lit .bulb__glass{
+  box-shadow:
+    0 0 26px 8px rgba(255,255,255,.95),
+    0 0 120px 52px rgba(255,246,219,.80),
+    0 0 340px 180px rgba(255,236,190,.42);
+}
+@media (min-width:900px){
+  .bulb__glass{width:58px;height:72px;}
+  .bulb__cap{width:27px;height:22px;}
+}
+
+body.is-lit{background:#eef3f8;}
+body.is-lit .room{
+  background:
+    radial-gradient(120% 70% at 50% -10%,#ffffff 0%,#f4f9fe 34%,rgba(244,249,254,0) 70%),
+    radial-gradient(130% 95% at 50% 0%,#fbfdff 0%,#e9f1f9 46%,#d6e2ee 100%);
+}
+body.is-lit .desk{
+  background:
+    repeating-linear-gradient(to right,rgba(60,86,120,.05) 0 2px,rgba(60,86,120,0) 2px 11px),
+    linear-gradient(to bottom,#f8fbfe 0%,#e9f1f8 38%,#d6e1ec 100%);
+}
+body.is-lit .lightpool{
+  background:radial-gradient(46% 48% at 50% 4%,rgba(255,253,244,.95),rgba(255,247,224,.38) 44%,transparent 74%);
+}
+body.is-lit .stage__shadow{background:radial-gradient(closest-side,rgba(34,52,78,.32),rgba(34,52,78,.12) 56%,transparent 78%);}
+body.is-awake .display{
+  background:radial-gradient(85% 72% at 50% 26%,#ffffff 0%,#f7fbff 58%,#e8f0f8 100%);
+}
+body.is-awake .tile{background:rgba(255,255,255,.88);}
+body.is-awake .panel.is-page,body.is-awake.state-page .panel.is-page{background:#ffffff;}
+body.is-lit .monitor__frame{box-shadow:inset 0 1px 0 rgba(255,255,255,.15),inset 0 0 0 1px rgba(255,255,255,.06),0 30px 56px -28px rgba(28,44,68,.55);}
+body.is-awake .monitor__frame{box-shadow:inset 0 1px 0 rgba(255,255,255,.15),inset 0 0 0 1px rgba(255,255,255,.06),0 30px 56px -28px rgba(28,44,68,.55),0 0 130px -18px rgba(190,220,255,.55);}
+
+/* the bulb keeps its shape when it is on: bright core, warm rim, visible filament */
+body.is-lit .bulb__glass{
+  background:radial-gradient(circle at 40% 32%,#ffffff 0%,#fffbe9 24%,#ffeec2 50%,#ffd68f 74%,#f6bd6d 100%);
+  filter:none;
+  box-shadow:
+    0 0 0 1px rgba(255,208,140,.55),
+    0 0 22px 6px rgba(255,255,255,.85),
+    0 0 90px 30px rgba(255,241,208,.72),
+    0 0 300px 150px rgba(255,233,188,.38);
+}
+body.is-lit .bulb__glass::after{
+  opacity:1;
+  border-left-color:rgba(226,116,20,.85);
+  border-right-color:rgba(226,116,20,.85);
+  border-bottom-color:rgba(226,116,20,.75);
+}
+body.is-lit .desk{
+  background:
+    repeating-linear-gradient(to right,rgba(60,86,120,.022) 0 2px,rgba(60,86,120,0) 2px 11px),
+    linear-gradient(to bottom,#f9fcfe 0%,#eef4fa 40%,#dde7f1 100%);
+}
+
 </style>
 </head>
 <body class="state-off">
