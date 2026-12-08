@@ -1,41 +1,29 @@
-# Basel Roby — portfolio shell
+# Portfolio — Basel Roby
 
-A draft. Every word on the page is a placeholder: nothing here names a client,
-a number or a result, because none of that has been written yet.
+Copywriting portfolio, live at <https://baselcafka.github.io/portfolio/>
 
-## What it is
+`index.html` is the whole site. The CSS, the JavaScript, the 3D scene and the
+fonts are all inline, so there is no build step and no other file to load.
 
-One page built as a laptop. Closed, you see a shut machine. Open it and the
-screen carries a photo slot, today's date, a live Cairo clock and a "hello"
-with a Tap button. Tap splits the screen into four squares, CV, Brand,
-Projects and Strengths, and each one opens a panel.
+## What it does
 
-English opens first, Arabic is one tap away, and the choice survives a reload.
-`?lang=ar` opens straight into Arabic.
+- The room starts dark, with a hanging bulb. Drag the cord down and the light
+  comes on.
+- A cursor walks to the monitor and clicks it. The screen wakes with a greeting
+  and a TAP button.
+- TAP opens four tiles: CV, Brand, Projects, Strengths. Each one opens its own
+  page inside the monitor, with a way back.
+- The switch at the top toggles English and Arabic, and the choice is
+  remembered on the next visit.
 
-## Files
+## Editing the words
 
-- `index.html` — the markup for the machine and the screen
-- `styles.css` — all styling, with the fonts embedded so nothing loads from a CDN
-- `site.js` — three.js, the copy, the 3D scene and the app logic in one file
-- `README.md` — this
+All the copy lives in one block near the top of the script inside
+`index.html` (search for `window.SITE`). Each language has its own `strings`
+object, and the four tiles sit under `tiles`, each with a label, a caption and
+its own `items`. Placeholder lines are the ones in square brackets.
 
-## Editing the copy
+## Status
 
-Every string on the page lives in one object at the top of `site.js` (`content`),
-keyed by language. Adding a project is a data change; the markup does not move.
-
-## Placeholders
-
-Bracketed and deliberately empty. Replace them when the real copy arrives.
-
-## Local preview
-
-Open `index.html` directly, or run `python3 -m http.server` in this folder.
-
-## Known gaps
-
-- The "hello" is set in Caveat, which stands in for the iOS Hello letterforms.
-  Apple's own script is not available to license.
-- The photo is a placeholder ring.
-- The keyboard deck under the screen is a hint, not a detailed model.
+Placeholder copy only. No clients, numbers or testimonials are claimed
+anywhere on the page.
