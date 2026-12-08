@@ -937,6 +937,17 @@ body.is-lit .headshot{
   }
 }
 
+/* the bulb lights the room once, then retracts up its cord and is gone */
+.lamp{transition:transform .8s cubic-bezier(.45,0,.55,1), opacity .5s ease .22s;}
+.lamp.is-gone{
+  transform:translateX(-50%) translateY(calc(-100% - 12px));
+  opacity:0;
+  pointer-events:none;
+}
+@media (prefers-reduced-motion:reduce){
+  .lamp{transition:none;}
+}
+
 </style>
 </head>
 <body class="state-off">
@@ -5532,7 +5543,33 @@ window.Scene = (function () {
         bulb.classList.remove('is-pulling');
         bulb.style.setProperty('--pull', '0px');
       }
+      retractLamp();
       armCursor();
+    }
+
+    /* once the room is lit the bulb has done its job: it runs back up the cord
+       and leaves, and the lit room stays */
+    var lampGone = false;
+    function retractLamp() {
+      var lamp = document.getElementById('lamp');
+      if (!lamp || lampGone) return;
+      lampGone = true;
+      var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (calm) { lamp.style.display = 'none'; return; }
+      lamp.classList.add('is-gone');
+      lamp.setAttribute('aria-hidden', 'true');
+      /* take it out of the layout when the travel ends, not on a fixed clock,
+         so a slow phone cannot cut the bulb off mid-flight */
+      var finished = false;
+      function finish() {
+        if (finished) return;
+        finished = true;
+        lamp.style.display = 'none';
+      }
+      lamp.addEventListener('transitionend', function (e) {
+        if (e.propertyName === 'transform') finish();
+      });
+      setTimeout(finish, 1600);
     }
     window.__lightOn = lightOn;
 
