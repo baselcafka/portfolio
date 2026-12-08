@@ -908,6 +908,35 @@ body.is-lit .headshot{
   .panel__photo{max-width:96px;margin-bottom:2.6cqw;}
 }
 
+/* the header photo: fixed height too, so an engine without aspect-ratio still draws the circle */
+.headshot{
+  height:clamp(30px,2.4vw,38px);
+  background-color:rgba(20,20,26,.06);
+}
+
+/* a link whose text is the project name: the address sits right after it */
+.panel__linkurl{
+  display:inline-block;
+  margin-inline-start:.45em;
+  font-size:.82em;
+  opacity:.62;
+  word-break:break-all;
+  vertical-align:baseline;
+}
+
+/* phone: the project name on one line, its address underneath, aligned with the name */
+@media (max-width:680px){
+  .panel__links li{flex-wrap:wrap;row-gap:3px;}
+  .panel__link{white-space:nowrap;}
+  .panel__linkurl{
+    flex:0 0 auto;
+    width:calc(100% - 66px);
+    margin-inline-start:66px;
+    font-size:11px;
+    line-height:1.35;
+  }
+}
+
 </style>
 </head>
 <body class="state-off">
@@ -5083,7 +5112,15 @@ window.SITE = {
           p: {
             en: 'Installable web app with an Arabic/English interface and 37 productivity methods.',
             ar: 'تطبيق ويب قابل للتثبيت، بواجهة عربي وإنجليزي، فيه ٣٧ طريقة لتنظيم اليوم.'
-          }
+          },
+          links: [
+            {
+              kind: { en: 'Site', ar: 'الموقع' },
+              label: { en: 'Basel With Us', ar: 'تطبيق Basel With Us' },
+              url: 'baselcafka.github.io/basel-with-us',
+              href: 'https://baselcafka.github.io/basel-with-us/'
+            }
+          ]
         }
       ]
     },
@@ -5394,8 +5431,9 @@ window.Scene = (function () {
         html += '<ul class="panel__links">' + b.links.map(function (l) {
           var kind = l.kind ? '<span class="panel__linkkind">' + esc(pick(l.kind)) + '</span>' : '';
           var ext = /^https?:/i.test(l.href);
+          var url = l.url ? '<span class="panel__linkurl">' + esc(l.url) + '</span>' : '';
           return '<li>' + kind + '<a class="panel__link" href="' + esc(l.href) + '"' +
-            (ext ? ' target="_blank" rel="noopener"' : '') + '>' + esc(pick(l.label)) + '</a></li>';
+            (ext ? ' target="_blank" rel="noopener"' : '') + '>' + esc(pick(l.label)) + '</a>' + url + '</li>';
         }).join('') + '</ul>';
       }
     });
