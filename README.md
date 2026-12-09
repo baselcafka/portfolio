@@ -25,5 +25,6 @@ its own `items`. Placeholder lines are the ones in square brackets.
 
 ## Status
 
-Placeholder copy only. No clients, numbers or testimonials are claimed
-anywhere on the page.
+The copy is real, not placeholder. The only numbers on the page are the
+TikTok follower and like counts, dated 9 December 2026. No clients,
+customers, orders or testimonials are claimed anywhere.
